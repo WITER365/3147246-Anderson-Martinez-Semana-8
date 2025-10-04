@@ -1,0 +1,206 @@
+Academia Musical SoundArt - Sistema de Gestión
+ Descripción del Proyecto
+Sistema de gestión para Academia Musical SoundArt especializado en programación temporal de clases, gestión de aulas, profesores y estudiantes.
+Tipo: B - Programación Temporal + Documentación
+Desarrollado por: Martínez Cárdenas-Anderson Arlendi
+Ficha: 3147246
+Características Principales
+•	Gestión completa de aulas musicales
+•	Registro de profesores por especialidad
+•	Administración de estudiantes por nivel
+•	Sistema de reservas y horarios
+•	Verificación de disponibilidad en tiempo real
+•	Documentación API automática
+•	Suite completa de testing
+•	Calidad de código profesional
+•	Estructura del Proyecto
+
+text
+academia-musical-soundart/
+├── app/
+│   ├── main.py                 # Aplicación FastAPI principal
+│   ├── models/
+│   │   └── schemas.py          # Esquemas Pydantic
+│   └── routers/
+│       ├── aulas.py            # Endpoints para aulas
+│       ├── profesores.py       # Endpoints para profesores
+│       ├── estudiantes.py      # Endpoints para estudiantes
+│       └── horarios.py         # Endpoints para horarios
+├── tests/
+│   ├── conftest.py            # Configuración de tests
+│   ├── test_aulas.py          # Tests para aulas
+│   ├── test_profesores.py     # Tests para profesores
+│   ├── test_estudiantes.py    # Tests para estudiantes
+│   └── test_horarios.py       # Tests para horarios
+├── requirements.txt           # Dependencias del proyecto
+├── pytest.ini               # Configuración de pytest
+└── README.md                # Este archivo
+
+Proceso de Creación 
+
+ Paso 1: Definición de Esquemas de Datos
+Archivo: app/models/schemas.py
+python
+# Se definieron modelos Pydantic para:
+# - Aulas: capacidad, instrumentos, equipamiento
+# - Profesores: especialidades, experiencia
+# - Estudiantes: nivel, instrumento principal
+# - Horarios: reservas, disponibilidad, conflictos
+Decisiones técnicas:
+Uso de Enums para instrumentos y niveles
+Validaciones con Field() de Pydantic
+Esquemas separados para creación y respuesta
+Modelado de relaciones entre entidades
+ Paso 2: Configuración de la Aplicación FastAPI
+Archivo: app/main.py
+python
+# Configuración incluye:
+# - Metadatos de la API
+# - Middleware CORS
+# - Inclusión de routers
+# - Endpoints básicos (root, health)
+Características:
+Título y descripción personalizados
+Configuración CORS para desarrollo
+Organización por tags en documentación
+Versionado de API (/api/v1)
+ Paso 3: Implementación de Routers
+3.1 Gestión de Aulas (app/routers/aulas.py)
+python
+# Endpoints implementados:
+# POST /aulas/ - Crear nueva aula
+# GET /aulas/ - Listar aulas
+# GET /aulas/{id} - Obtener aula específica
+# PUT /aulas/{id} - Actualizar aula
+3.2 Gestión de Profesores (app/routers/profesores.py)
+python
+# Funcionalidades:
+# - Registro con especialidades
+# - Filtrado por instrumento y estado
+# - Experiencia en años
+3.3 Gestión de Estudiantes (app/routers/estudiantes.py)
+python
+# Características:
+# - Niveles: principiante, intermedio, avanzado
+# - Instrumento principal
+# - Filtros múltiples
+3.4 Gestión de Horarios (app/routers/horarios.py)
+python
+# Sistema de reservas:
+# - Verificación de conflictos
+# - Consulta de disponibilidad
+# - Estados: confirmada, pendiente, cancelada
+ Paso 4: Implementación de Testing
+Archivo: tests/conftest.py
+python
+# Fixtures configuradas:
+# - Cliente de testing
+# - Datos de prueba para todas las entidades
+Tests implementados por módulo:
+test_aulas.py: CRUD completo de aulas
+test_profesores.py: Registro y consulta
+test_estudiantes.py: Gestión de estudiantes
+test_horarios.py: Reservas y disponibilidad
+ Paso 5: Configuración de Calidad
+Archivos de configuración:
+requirements.txt: Dependencias del proyecto
+pytest.ini: Configuración de testing y coverage
+Estructura para Black y Flake8
+ Modelo de Datos Específico para Academia Musical
+Instrumentos Soportados
+python
+PIANO, GUITARRA, VIOLIN, FLAUTA, CANTO, BAJO, BATTERIA
+Niveles de Estudiantes
+python
+PRINCIPIANTE, INTERMEDIO, AVANZADO
+Estados de Reservas
+python
+CONFIRMADA, PENDIENTE, CANCELADA
+ Endpoints de la API
+Aulas
+Método	Endpoint	Descripción
+POST	/api/v1/aulas/	Crear nueva aula
+GET	/api/v1/aulas/	Listar todas las aulas
+GET	/api/v1/aulas/{id}	Obtener aula específica
+PUT	/api/v1/aulas/{id}	Actualizar aula
+Profesores
+Método	Endpoint	Descripción
+POST	/api/v1/profesores/	Registrar profesor
+GET	/api/v1/profesores/	Listar profesores
+GET	/api/v1/profesores/{id}	Obtener profesor
+Estudiantes
+Método	Endpoint	Descripción
+POST	/api/v1/estudiantes/	Registrar estudiante
+GET	/api/v1/estudiantes/	Listar estudiantes
+GET	/api/v1/estudiantes/{id}	Obtener estudiante
+Horarios
+Método	Endpoint	Descripción
+POST	/api/v1/horarios/	Crear reserva
+POST	/api/v1/horarios/disponibilidad	Verificar disponibilidad
+GET	/api/v1/horarios/	Listar horarios
+GET	/api/v1/horarios/{id}	Obtener horario
+ Instalación y Configuración
+Prerrequisitos
+Python 3.9+
+pip (gestor de paquetes)
+Instalación
+bash
+# 1. Clonar o descargar el proyecto
+git clone <repository-url>
+cd academia-musical-soundart
+
+# 2. Instalar dependencias
+pip install -r requirements.txt
+
+# 3. Ejecutar la aplicación
+uvicorn app.main:app --reload
+
+# 4. Acceder a la documentación
+# http://localhost:8000/docs
+Comandos de Desarrollo
+bash
+# Ejecutar tests
+pytest
+
+# Ejecutar tests con coverage
+pytest --cov=app --cov-report=html
+
+# Formatear código
+black app/ tests/
+
+# Verificar calidad de código
+flake8 app/ tests/
+Ejemplos de Uso
+Crear un aula
+bash
+curl -X POST "http://localhost:8000/api/v1/aulas/" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nombre": "Sala de Piano Principal",
+    "capacidad": 4,
+    "instrumentos_disponibles": ["piano"],
+    "equipamiento": ["piano de cola", "atril", "metrónomo"],
+    "activa": true
+  }'
+Registrar un profesor
+bash
+curl -X POST "http://localhost:8000/api/v1/profesores/" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nombre": "Ana María López",
+    "email": "ana.lopez@soundart.com",
+    "telefono": "+573001234567",
+    "instrumentos": ["piano", "canto"],
+    "experiencia_anios": 10,
+    "activo": true
+  }'
+Verificar disponibilidad
+bash
+curl -X POST "http://localhost:8000/api/v1/horarios/disponibilidad" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "aula_id": 1,
+    "fecha": "2024-02-20",
+    "duracion_minutos": 60
+  }'
+
